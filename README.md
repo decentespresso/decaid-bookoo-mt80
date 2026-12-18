@@ -1,6 +1,6 @@
 # Bookoo MT80 (MOTTO80) for Decaid
 
-[简体中文](https://github.com/Sofronio/decaid-bookoo-mt80/blob/main/README.zh-CN.md) | **English**
+[简体中文](https://github.com/decentespresso/decaid-bookoo-mt80/blob/main/README.zh-CN.md) | **English**
 
 A [Decaid](https://github.com/decentespresso/decaid) plugin that adds the Bookoo
 MT80 grinder (sold as MOTTO80). The plugin owns the device protocol; Decaid
@@ -11,9 +11,9 @@ another device.
 
 ## Screenshots
 
-![Compact settings window (English)](https://github.com/Sofronio/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-compact-en-20261024-120620.png)
+![Compact settings window (English)](https://github.com/decentespresso/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-compact-en-20261024-120620.png)
 
-![Full settings window (English)](https://github.com/Sofronio/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-full-en-20261024-120626.png)
+![Full settings window (English)](https://github.com/decentespresso/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-full-en-20261024-120626.png)
 
 ## Driver type
 
@@ -32,11 +32,11 @@ From the Decaid REST API, which installs the repository's latest release:
 ```bash
 curl -X POST http://localhost:8080/api/v1/plugins/install/github-release \
   -H 'content-type: application/json' \
-  -d '{"repo": "Sofronio/decaid-bookoo-mt80"}'
+  -d '{"repo": "decentespresso/decaid-bookoo-mt80"}'
 ```
 
 Or open the Plugins settings screen in Decaid and enter
-`Sofronio/decaid-bookoo-mt80` directly.
+`decentespresso/decaid-bookoo-mt80` directly.
 
 The public device ID is
 `plugin:bookoo-mt80.reaplugin:mt80:<physical id>`. When the plugin is loaded it

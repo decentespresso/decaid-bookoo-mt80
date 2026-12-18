@@ -1,6 +1,6 @@
 # Bookoo MT80（MOTTO80）Decaid 插件
 
-**简体中文** | [English](https://github.com/Sofronio/decaid-bookoo-mt80/blob/main/README.md)
+**简体中文** | [English](https://github.com/decentespresso/decaid-bookoo-mt80/blob/main/README.md)
 
 一个 [Decaid](https://github.com/decentespresso/decaid) 插件，添加 Bookoo
 MT80 磨豆机（以 MOTTO80 销售）。插件拥有设备协议；Decaid 负责设备发现、BLE
@@ -10,9 +10,9 @@ MT80 磨豆机（以 MOTTO80 销售）。插件拥有设备协议；Decaid 负�
 
 ## 截图
 
-![Compact 设置窗口（中文）](https://github.com/Sofronio/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-compact-zh-20261024-120616.png)
+![Compact 设置窗口（中文）](https://github.com/decentespresso/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-compact-zh-20261024-120616.png)
 
-![Full 设置窗口（中文）](https://github.com/Sofronio/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-full-zh-20261024-120611.png)
+![Full 设置窗口（中文）](https://github.com/decentespresso/decaid-bookoo-mt80/releases/download/v0.2.7/mt80-full-zh-20261024-120611.png)
 
 ## 驱动类型
 
@@ -29,11 +29,11 @@ MT80 声明 `grinder` 驱动类型。它暴露 Bookoo 发布协议实际记录�
 ```bash
 curl -X POST http://localhost:8080/api/v1/plugins/install/github-release \
   -H 'content-type: application/json' \
-  -d '{"repo": "Sofronio/decaid-bookoo-mt80"}'
+  -d '{"repo": "decentespresso/decaid-bookoo-mt80"}'
 ```
 
 也可以在 Decaid 的 Plugins 设置页从仓库安装，直接填
-`Sofronio/decaid-bookoo-mt80` 即可。
+`decentespresso/decaid-bookoo-mt80` 即可。
 
 公共设备 ID 是 `plugin:bookoo-mt80.reaplugin:mt80:<physical id>`。插件加载后会
 接管该广播，并抑制同一设备的原生候选。
