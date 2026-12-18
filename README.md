@@ -388,5 +388,4 @@ MT80 BLE GATT SDK (minimum firmware `v1.2.19.0820`; state names follow the
 
 ## License
 
-Not yet chosen. Until one is added, this repository is all rights reserved by
-default.
+GPL-3.0 — see [LICENSE](LICENSE).
