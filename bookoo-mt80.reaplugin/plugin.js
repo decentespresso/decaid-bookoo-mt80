@@ -407,6 +407,7 @@ function createPlugin(host) {
   let simulatedHandler = null; // the simulator, when the setting asked for it
   let deviceHandler = null; // what the HTTP endpoints and the surfaces serve
   let showButtons = true; // the skin's header and screensaver buttons
+  let followGrinder = true; // the Grind tile takes the grinder's reading
 
   // A connected grinder wins; otherwise the simulator serves, so the control
   // page and the dashboard surfaces work with no hardware at all.
@@ -517,7 +518,7 @@ function createPlugin(host) {
       // it, so the two agree again -- and a value typed afterwards stands
       // until the burr moves again. A skin that does not know the kind yet
       // ignores it and draws the rest.
-      if (Number.isFinite(setting)) {
+      if (followGrinder && Number.isFinite(setting)) {
         surfaces.push({
           id: "mt80-sync",
           kind: "tile-sync",
@@ -822,6 +823,7 @@ function createPlugin(host) {
       // A skin has one header slot, and the user may rather leave it to
       // another grinder. Settings are read when the plugin loads.
       showButtons = !settings || settings.showButtons !== false;
+      followGrinder = !settings || settings.followGrinder !== false;
       const binding = host.devices.bindDriver("mt80", {
         create(device) {
           let context = null;

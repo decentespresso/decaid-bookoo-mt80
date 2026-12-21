@@ -50,6 +50,12 @@
     }
   ],
   "settings": {
+    "followGrinder": {
+      "type": "boolean",
+      "label": "Follow Grinder",
+      "description": "The Grind tile follows the grinder.",
+      "default": true
+    },
     "showButtons": {
       "type": "boolean",
       "label": "Streamline buttons",

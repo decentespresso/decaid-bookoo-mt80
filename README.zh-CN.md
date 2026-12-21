@@ -235,6 +235,12 @@ Grind tile 的数字是 workflow 的 `context.grinderSetting`——当前 profil
 刀盘再次移动。这个类型比本插件新，还不认识它的皮肤会忽略它并绘制其他东西，所以
 surface 可以先于会响应它的皮肤发布。
 
+`followGrinder` 插件设置（“Follow Grinder”，默认开启）可以关掉这个行为，适合想让 tile
+保持每个 profile 自己数值的用户。
+
+这里有意不提供反方向的“Send Grind”。MT80 的刀盘是手动调节的，写入 `bladeGap` 不会移动
+刀盘，把 tile 的数字发过去只会改变磨豆机显示的数值。
+
 按钮只在设备已连接时声明。皮肤总共只画一个 header 按钮，所以断开的磨豆机把槽位让给
 已连接的磨豆机；它的完整页面仍可从 Decaid 设备管理打开，页面自己会报告“未连接”。
 grind surfaces 遵循同样的规则。

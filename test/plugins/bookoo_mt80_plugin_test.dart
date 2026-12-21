@@ -116,6 +116,13 @@ void main() {
     expect(setting['default'], true);
   });
 
+  test('MT80 manifest exposes the Follow Grinder setting, on by default', () {
+    final setting =
+        bookooMt80Manifest().settings['followGrinder'] as Map<String, dynamic>;
+    expect(setting['type'], 'boolean');
+    expect(setting['default'], true);
+  });
+
   test('MT80 exposes its control page as the settings surface', () {
     final driver = bookooMt80Manifest().drivers.single;
     expect(driver.surfaces.single.id, 'settings');
@@ -517,6 +524,25 @@ void main() {
     expect(surfaceOf(surfaces, 'tile-line')['tile'], 'grind');
     expect(surfaceOf(surfaces, 'tile-hint')['tile'], 'grind');
     expect(surfaceOf(surfaces, 'tile-sync')['tile'], 'grind');
+    await grinder.disconnect();
+  });
+
+  test('MT80 leaves the Grind tile alone with Follow Grinder off', () async {
+    final manager = PluginManager(kvStore: FakeKeyValueStoreService());
+    addTearDown(manager.dispose);
+    await loadBookooMt80Plugin(
+      manager,
+      settings: const {'followGrinder': false},
+    );
+    final transport = BookooMt80PluginTransport('AA:BB');
+    final grinder = await connectMt80(manager, transport);
+    final surfaces = await skinSurfaces(manager);
+    expect(
+      surfaces.where((surface) => surface['kind'] == 'tile-sync'),
+      isEmpty,
+    );
+    expect(surfaceOf(surfaces, 'tile-line')['tile'], 'grind');
+    expect(surfaceOf(surfaces, 'tile-hint')['tile'], 'grind');
     await grinder.disconnect();
   });
 
