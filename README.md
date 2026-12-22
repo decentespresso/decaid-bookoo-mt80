@@ -285,6 +285,13 @@ burr moves again. The kind is newer than this plugin, and a skin that does not
 know it yet ignores it and draws everything else, so the surface can ship
 before the skin that acts on it.
 
+A `followGrinder` plugin setting ("Follow Grinder"), on by default, turns this
+off for a user who would rather keep the tile as each profile's own number.
+
+There is deliberately no "Send Grind", the other direction. The MT80's burr is
+adjusted by hand and writing `bladeGap` does not move it, so sending the tile's
+number would only change the figure the grinder shows.
+
 The buttons are declared only while a device is connected. The skin draws one
 header button overall, so a disconnected grinder leaves the slot to the grinder
 that is connected; its full page stays reachable from Decaid's device
